@@ -63,6 +63,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // Optional: Intersection Observer for simple scroll animations
   const fadeElements = document.querySelectorAll('.service-card, .about-content, .contact-wrapper');
   
+  // Adjust video speed on mobile
+  const heroVideo = document.querySelector('.hero-bg-video');
+  if (heroVideo) {
+    const adjustVideoSpeed = () => {
+      if (window.innerWidth <= 768) {
+        heroVideo.playbackRate = 2.0; // Dobra a velocidade no mobile
+      } else {
+        heroVideo.playbackRate = 1.0; // Velocidade normal no desktop
+      }
+    };
+    
+    adjustVideoSpeed(); // Check on load
+    window.addEventListener('resize', adjustVideoSpeed); // Check on resize
+  }
+  
   // Carousel logic
   const carousel = document.getElementById('servicesCarousel');
   const btnPrev = document.getElementById('carouselPrev');
